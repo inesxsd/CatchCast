@@ -1,6 +1,6 @@
 # CatchCast – web prototype
 
--'https://inesxsd.github.io/CatchCast/'
+https://inesxsd.github.io/CatchCast/
 
 Price radar for Mediterranean fish buyers: weekly price ranges and spike alerts for 12 species,
 built on EUMOFA weekly first-sale (auction) data, Spanish Mediterranean ports.
