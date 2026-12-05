@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CatchCast – price radar for Mediterranean fish buyers (prototype)</title>
+  <meta name="description" content="CatchCast prototype: weekly price ranges and spike alerts for 12 Mediterranean fish species, built on EUMOFA auction data (back-test 2025–2026).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34"><circle cx="32" cy="32" r="31" fill="#E2583E"/><path d="M14 33c6-9 16-12 25-9l9-7v30l-9-7c-9 3-19 0-25-7z" fill="#fff"/><circle cx="22" cy="31" r="2.2" fill="#E2583E"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">CatchCast</div>
+        <div class="brand-tag">The price radar for Mediterranean fish buyers</div>
+      </div>
+    </div>
+    <div class="who">
+      <div class="who-name">Demo seafood restaurant · Spanish Mediterranean coast</div>
+      <div class="badge-proto" title="Forecasts and prices come from the 2025–2026 back-test; nothing here is live">Prototype · back-test data 2025–2026 · not live</div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Week and forecast settings">
+    <div class="week-block">
+      <div class="label">Week you are planning for</div>
+      <div class="week-row">
+        <button class="nav" id="prevWeek" aria-label="Previous week">‹</button>
+        <div class="week-title"><span id="weekLabel">–</span><span class="week-dates" id="weekDates"></span></div>
+        <button class="nav" id="nextWeek" aria-label="Next week">›</button>
+      </div>
+      <input type="range" id="weekSlider" min="0" max="0" value="0" aria-label="Target week">
+      <div class="jumps" id="jumps"></div>
+    </div>
+    <div class="side-controls">
+      <div class="label">Forecast made</div>
+      <div class="seg" id="horizon" role="radiogroup" aria-label="Weeks ahead">
+        <button data-k="2" role="radio">2 weeks before</button>
+        <button data-k="3" role="radio">3 weeks before</button>
+        <button data-k="4" role="radio">4 weeks before</button>
+      </div>
+      <div class="madewith" id="madeWith"></div>
+      <label class="reveal"><input type="checkbox" id="reveal"> <span>Show what actually happened</span></label>
+    </div>
+  </section>
+
+  <section class="summary" id="summary" aria-live="polite"></section>
+
+  <main class="main">
+    <section class="grid" id="grid" aria-label="Species"></section>
+    <aside class="detail" id="detail" aria-label="Species detail"></aside>
+  </main>
+
+  <footer class="foot">
+    <p><strong>How to read it.</strong> For each species, CatchCast gives the expected auction price and a 10–90% range: in a calibrated model, 8 times out of 10 the price ends inside the range.
+      An <span class="pill up small">ALERT</span> means a rise of 5% or more is expected. Prices are coast-wide first-sale (auction) prices, € per kg.</p>
+    <p><strong>Data.</strong> EUMOFA weekly first sales, Spain, Mediterranean ports (downloaded 3 November 2026). Forecasts: CatchCast back-test (gradient-boosted quantile trees blended with seasonal smoothing),
+      made for 2025-W1 to 2026-W41, weeks never used to build the model. Exported by script7_export_app_data.py from script3_model.py's results (workbook tab RAW_MODEL_PRED).</p>
+    <p><strong>Prototype by Team Omega</strong> · IUM innovActIon Challenge – AI for Financial Data Analysis · built with AI assistance (see the workbook tab AI_USE). Demo quantities are illustrative.</p>
+  </footer>
+
+  <div class="loading" id="loading">Loading CatchCast data…</div>
+  <script src="app.js"></script>
+</body>
+</html>
